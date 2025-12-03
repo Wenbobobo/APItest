@@ -1,3 +1,5 @@
-大模型服务平台百炼控制台.mhtml
+*.mhtml
+*.xlsx
 config.yaml
 decoded_docs.html
+data/
