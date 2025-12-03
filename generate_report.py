@@ -52,13 +52,17 @@ Here are a few examples of questions and the RAG application's responses:
         
     # Add command outputs section as requested
     report_content += """## 4. Command Outputs
-### `uv list` (Dependencies)
+### `uv pip list` (Dependencies)
 ```
 """
-    # We will fill this in by running the command separately or user can run it.
-    # For now, we leave a placeholder or try to run it if we were in a shell script.
-    # But since this is python, we'll just note it.
-    report_content += "(Run `uv pip list` to see installed packages)\n```\n"
+    try:
+        import subprocess
+        result = subprocess.run(["uv", "pip", "list"], capture_output=True, text=True, check=True)
+        report_content += result.stdout
+    except Exception as e:
+        report_content += f"Error running uv pip list: {e}\n"
+        
+    report_content += "```\n"
 
     with open(REPORT_FILE, 'w', encoding='utf-8') as f:
         f.write(report_content)
