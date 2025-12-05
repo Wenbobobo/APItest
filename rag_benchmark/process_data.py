@@ -5,13 +5,13 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 
 # Configuration
-EXCEL_FILE = "南山博物馆.xlsx"
-IMAGE_DIR = "data/images"
-OUTPUT_JSON = "data/artifacts.json"
+EXCEL_FILE = "rag_benchmark/南山博物馆.xlsx"
+IMAGE_DIR = "rag_benchmark/data/images"
+OUTPUT_JSON = "rag_benchmark/data/artifacts.json"
 
 # Ensure directories exist
 os.makedirs(IMAGE_DIR, exist_ok=True)
-os.makedirs("data", exist_ok=True)
+os.makedirs("rag_benchmark/data", exist_ok=True)
 
 def download_image(url, save_path):
     try:

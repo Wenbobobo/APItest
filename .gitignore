@@ -2,4 +2,5 @@
 *.xlsx
 config.yaml
 decoded_docs.html
-data/
+api_tests
+rag_benchmark/data/images/

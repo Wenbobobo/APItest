@@ -4,7 +4,7 @@ import time
 from dashscope import Application
 
 # Load config
-config_path = r"d:\zWenbo\AI\Work\APItest\config.yaml"
+config_path = "config.yaml"
 with open(config_path, 'r', encoding='utf-8') as f:
     config = yaml.safe_load(f)
 
@@ -15,8 +15,8 @@ if not APP_ID or not API_KEY:
     print("Error: APPid or APIkey not found in config.yaml")
     exit(1)
 
-TEST_SET_FILE = "data/test_set.json"
-RESULTS_FILE = "data/benchmark_results.json"
+TEST_SET_FILE = "rag_benchmark/data/test_set.json"
+RESULTS_FILE = "rag_benchmark/data/benchmark_results.json"
 
 def call_rag_app(prompt, session_id=None):
     start_time = time.time()

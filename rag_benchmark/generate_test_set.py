@@ -1,8 +1,8 @@
 import json
 import random
 
-INPUT_JSON = "data/artifacts.json"
-OUTPUT_TEST_SET = "data/test_set.json"
+INPUT_JSON = "rag_benchmark/data/artifacts.json"
+OUTPUT_TEST_SET = "rag_benchmark/data/test_set.json"
 
 def generate_questions(artifact):
     name = artifact['name']

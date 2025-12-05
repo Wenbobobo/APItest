@@ -2,8 +2,8 @@ import json
 import pandas as pd
 import os
 
-RESULTS_FILE = "data/benchmark_results.json"
-REPORT_FILE = "FINAL_RAG_REPORT.md"
+RESULTS_FILE = "rag_benchmark/data/benchmark_results.json"
+REPORT_FILE = "rag_benchmark/FINAL_RAG_REPORT.md"
 
 def generate_report():
     if not os.path.exists(RESULTS_FILE):
