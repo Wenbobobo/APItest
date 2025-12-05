@@ -2,14 +2,16 @@
 
 This repository demonstrates a commercial-grade RAG (Retrieval-Augmented Generation) system designed for museum guides. It includes a complete benchmarking pipeline, API integration tests, and data processing workflows, all managed with modern Python tooling (`uv`).
 
-## 🏗️ Architecture
+[中文文档](README_CN.md)
+
+## Architecture
 
 The system follows a standard RAG architecture, integrating the Aliyun Bailian (DashScope) platform for retrieval and generation.
 
 ```mermaid
 graph TD
     User[User Query] --> API[API Gateway / SDK]
-    API --> RAG[RAG Application (Aliyun Bailian)]
+    API --> RAG["RAG Application (Aliyun Bailian)"]
     
     subgraph "Knowledge Base"
         Raw[Excel Data] --> Process[Data Processing]
@@ -23,7 +25,7 @@ graph TD
     Response --> User
 ```
 
-## 🔄 Interaction Flow
+## Interaction Flow
 
 ```mermaid
 sequenceDiagram
@@ -39,13 +41,14 @@ sequenceDiagram
     S-->>U: Display Answer
 ```
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```
 .
 ├── config.yaml              # API Credentials (NOT COMMITTED)
 ├── pyproject.toml           # Dependency definitions
 ├── README.md                # This file
+├── README_CN.md             # Chinese documentation
 ├── api_tests/               # API Functionality Verification
 │   ├── test_bailian_api.py  # Test script for API endpoints
 │   └── API_TEST_REPORT.md   # Detailed API test report
@@ -58,7 +61,7 @@ sequenceDiagram
     └── FINAL_RAG_REPORT.md  # Benchmark results
 ```
 
-## 🚀 Deployment & Usage
+## Deployment & Usage
 
 ### Prerequisites
 - Python 3.10+
@@ -116,5 +119,5 @@ uv run rag_benchmark/generate_report.py
 ```
 Check `rag_benchmark/FINAL_RAG_REPORT.md` for the final analysis.
 
-## 📊 Performance
+## Performance
 See `rag_benchmark/FINAL_RAG_REPORT.md` for the latest benchmark run, including success rates, latency metrics, and sample Q&A pairs.
